@@ -155,6 +155,11 @@ Validation included:
 ![Risk vs Return Analysis](reports/risk_vs_return_analysis.png)
 
 
+### Category-wise Average 3-Year Mutual Fund Returns
+
+![Category-wise Performance](reports/category_wise_performance.png)
+
+
 
 ## Key Findings
 
