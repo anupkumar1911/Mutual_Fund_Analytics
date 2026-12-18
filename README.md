@@ -161,6 +161,12 @@ Validation included:
 
 
 
+### Investor Transaction Type Distribution
+
+![Investor Transaction Type Distribution](reports/transaction_type_distribution.png)
+
+
+
 ## Key Findings
 
 - Small Cap schemes recorded the highest average three-year return among the categories analyzed.
