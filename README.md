@@ -150,6 +150,12 @@ Validation included:
 
 
 
+### Mutual Fund Risk vs Return Analysis
+
+![Risk vs Return Analysis](reports/risk_vs_return_analysis.png)
+
+
+
 ## Key Findings
 
 - Small Cap schemes recorded the highest average three-year return among the categories analyzed.
