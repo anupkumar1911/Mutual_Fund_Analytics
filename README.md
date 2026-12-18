@@ -121,6 +121,12 @@ Validation included:
 
 
 
+### Monthly SIP Inflows Trend
+
+![Monthly SIP Inflows Trend](reports/monthly_sip_inflows.png)
+
+
+
 ## Key Findings
 
 - Small Cap schemes recorded the highest average three-year return among the categories analyzed.
