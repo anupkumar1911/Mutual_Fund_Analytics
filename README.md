@@ -115,6 +115,13 @@ Validation included:
 - Industry folio growth
 - Data quality and validation reports
 
+### Transaction Amount Distribution
+
+![Transaction Amount Distribution](reports/Transaction_amount_distribution.png)
+
+
+
+
 ## Key Findings
 
 - Small Cap schemes recorded the highest average three-year return among the categories analyzed.
