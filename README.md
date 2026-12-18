@@ -127,6 +127,12 @@ Validation included:
 
 
 
+### Investor Age Distribution
+
+![Investor Age Distribution](reports/investor_age_distribution.png)
+
+
+
 ## Key Findings
 
 - Small Cap schemes recorded the highest average three-year return among the categories analyzed.
