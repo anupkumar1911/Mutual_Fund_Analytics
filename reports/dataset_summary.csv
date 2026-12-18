@@ -1,0 +1,11 @@
+dataset,rows,columns,memory_usage_mb
+investor_transactions,32778,13,18.19
+portfolio_holdings,322,8,0.08
+benchmark_indices,8050,3,0.97
+fund_master,40,15,0.03
+nav_history,46000,3,3.29
+aum_by_fund_house,90,5,0.01
+monthly_sip_inflows,48,6,0.0
+category_inflows,144,3,0.02
+industry_folio_count,21,6,0.0
+scheme_performance,40,19,0.02
