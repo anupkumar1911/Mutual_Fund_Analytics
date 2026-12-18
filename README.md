@@ -69,6 +69,91 @@ Validation included:
 - Referential integrity
 - Table record counts
 
+
+
+---
+
+## Internship - Day 1: Project Setup and Data Ingestion (ETL)
+
+### 1. Project Setup
+- Created the Mutual Fund Analytics project structure.
+- Initialized Git and connected the project to GitHub.
+- Created a Python virtual environment.
+- Installed the required Python dependencies.
+
+### 2. Dataset Ingestion and Inspection
+- Loaded 10 provided CSV datasets using Pandas.
+- Inspected dataset dimensions, column names, data types and sample records.
+- Checked missing values, duplicate records and statistical summaries.
+
+### 3. Live NAV Data Extraction
+Used the MFAPI API to retrieve historical NAV records for six mutual fund schemes:
+
+| Scheme | AMFI Code |
+|---|---:|
+| HDFC Top 100 Direct | 125497 |
+| SBI Bluechip | 119551 |
+| ICICI Bluechip | 120503 |
+| Nippon Large Cap | 118632 |
+| Axis Bluechip | 119092 |
+| Kotak Bluechip | 120841 |
+
+- Total NAV records retrieved: 20,619
+- Schemes successfully fetched: 6
+- Output: `data/raw/live_nav_data.csv`
+
+### 4. Fund Master Exploration
+- Fund houses: 10
+- Main categories: 2
+- Subcategories: 12
+- Risk grades: 5
+
+AMFI codes are numeric identifiers used to identify mutual fund schemes and plans. Different plans can have different scheme codes.
+
+### 5. Data Quality and AMFI Validation
+
+Compared unique AMFI codes in `fund_master` with those in `nav_history`.
+
+| Validation | Result |
+|---|---:|
+| Fund master records | 40 |
+| Unique fund master codes | 40 |
+| NAV history records | 46,000 |
+| Unique NAV history codes | 40 |
+| Matched codes | 40 |
+| Missing codes | 0 |
+| Null codes in fund master | 0 |
+| Null codes in NAV history | 0 |
+
+**Result:** All 40 unique AMFI codes in the fund master dataset were found in NAV history.
+
+Detailed validation output: `reports/data_quality_summary.csv`
+
+### 6. Day 1 Python Files
+
+| File | Purpose |
+|---|---|
+| `data_ingestion.py` | CSV dataset loading and inspection |
+| `live_nav_fetch.py` | NAV extraction using MFAPI |
+| `explore_fund_master.py` | Fund master exploration |
+| `validate.py` | Processed dataset and AMFI validation |
+| `requirements.txt` | Python dependencies |
+
+### 7. Execution Commands
+
+```bash
+python data_ingestion.py
+python live_nav_fetch.py
+python explore_fund_master.py
+python validate.py
+```
+
+### 8. Dependencies
+
+All nine required dependencies are listed in `requirements.txt`.
+
+Dependency verification: `pip check` returned no broken requirements.
+
 ## Analysis Performed
 
  1. Fund Performance Analysis

@@ -1,0 +1,9 @@
+check,result,status
+Fund master records,40,INFO
+Unique fund master AMFI codes,40,INFO
+NAV history records,46000,INFO
+Unique NAV history AMFI codes,40,INFO
+Matched AMFI codes,40,PASS
+Missing AMFI codes,0,PASS
+Null codes in fund master,0,PASS
+Null codes in NAV history,0,PASS
