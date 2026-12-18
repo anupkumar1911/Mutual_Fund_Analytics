@@ -133,6 +133,12 @@ Validation included:
 
 
 
+### Top 10 Mutual Fund Schemes by 3-Year Returns
+
+![Top 10 Schemes by 3-Year Returns](reports/top_10_schemes_3yr_returns.png)
+
+
+
 ## Key Findings
 
 - Small Cap schemes recorded the highest average three-year return among the categories analyzed.
