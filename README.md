@@ -138,6 +138,11 @@ Validation included:
 ![Top 10 Schemes by 3-Year Returns](reports/top_10_schemes_3yr_returns.png)
 
 
+### Top 10 Mutual Fund Houses by AUM
+
+![Fund House AUM Comparison](reports/fund_house_aum_comparison.png)
+
+
 
 ## Key Findings
 
