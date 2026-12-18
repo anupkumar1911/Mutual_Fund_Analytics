@@ -117,8 +117,7 @@ Validation included:
 
 ### Transaction Amount Distribution
 
-![Transaction Amount Distribution](reports/Transaction_amount_distribution.png)
-
+![Transaction Amount Distribution](reports/transaction_amount_distribution.png)
 
 
 
