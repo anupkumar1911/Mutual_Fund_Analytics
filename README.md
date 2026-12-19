@@ -359,7 +359,7 @@ Expected missing values, rounding differences, unusual performance metrics, and 
  1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Mutual_Fund_Analytics.git
+git clone https://github.com/anupkumar1911/Mutual_Fund_Analytics.git
 cd Mutual_Fund_Analytics
 ```
 
