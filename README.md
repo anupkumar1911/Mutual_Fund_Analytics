@@ -285,6 +285,75 @@ Mutual_Fund_Analytics/
 └── README.md
 ```
 
+## Data Validation and Quality Checks
+
+### Objective
+
+Validated all 11 CSV datasets to check data accuracy, consistency, completeness, and reliability before further analysis.
+
+### Validation Methods
+
+- Checked dataset dimensions, columns, and data types.
+- Identified missing and duplicate records.
+- Validated date formats and date ranges.
+- Checked negative and zero numerical values.
+- Verified unique identifiers and duplicate combinations.
+- Checked AMFI code consistency across datasets.
+- Validated financial calculations and aggregate totals.
+- Identified unusual values and potential data anomalies.
+
+### Dataset Validation Summary
+
+| Dataset | Records | Status |
+|---|---:|---|
+| Fund Master | 40 | Passed |
+| NAV History | 46,000 | Passed |
+| AUM by Fund House | 90 | Passed |
+| Monthly SIP Inflows | 48 | Passed with expected missing values |
+| Category Inflows | 144 | Passed |
+| Industry Folio Count | 21 | Passed |
+| Scheme Performance | 40 | Passed; outliers flagged |
+| Investor Transactions | 32,778 | Passed |
+| Portfolio Holdings | 322 | Passed |
+| Benchmark Indices | 8,050 | Passed |
+| Live NAV Data | 20,619 | One anomaly flagged |
+
+### Key Validation Findings
+
+1. **Fund Master and NAV History**
+   - No missing values or duplicate records.
+   - All 40 unique AMFI codes matched between the fund master and NAV history.
+   - NAV values were positive and scheme-date combinations were unique.
+
+2. **Live NAV Data**
+   - Six unique schemes were identified.
+   - One zero NAV anomaly was found for ICICI Bluechip (scheme code: 120503), dated 07-04-2013.
+   - The original record was retained and flagged for source verification.
+
+3. **Monthly SIP Inflows**
+   - Twelve missing YoY growth values for 2022 were expected because previous-year comparison data was unavailable.
+
+4. **AUM by Fund House**
+   - No missing or duplicate records.
+   - AUM conversion values were cross-checked with zero mismatches.
+
+5. **Portfolio Holdings and Industry Folio Count**
+   - Portfolio weights were approximately 100% per fund, with minor rounding differences.
+   - Folio category totals differed from overall totals by at most 0.01 crore due to rounding.
+
+6. **Scheme Performance**
+   - No missing or duplicate records.
+   - Negative maximum drawdown values were expected.
+   - Unusually high Sharpe and Sortino ratios in some liquid funds were flagged for further verification.
+
+### Overall Conclusion
+
+All 11 datasets were inspected using Python and Pandas. The validation checks confirmed that the datasets were generally consistent and suitable for further analysis.
+
+Expected missing values, rounding differences, unusual performance metrics, and the zero NAV anomaly were documented. Original raw datasets were preserved without modifying source records.
+
+
+
 ## Setup Instructions
 
  1. Clone the repository
