@@ -1422,7 +1422,7 @@ def build_presentation() -> Path:
         21,
         "11  •  Tools & Architecture",
         "Technology Stack",
-        "Open-source Python, PostgreSQL, and visualization stack verified via requirements.txt and pip check",
+        "Python analytics stack, PostgreSQL source model, SQLite star schema, and Streamlit dashboard",
     )
 
     layers = [
@@ -1440,7 +1440,7 @@ def build_presentation() -> Path:
             "DATABASE & RELATIONAL QUERYING",
             STEEL,
             [
-                ("PostgreSQL", "Primary relational database (10 tables)"),
+                ("SQLite", "Validated analytics database (6 tables)"),
                 ("SQL", "DDL schema, PK/FK constraints & analytics"),
                 ("SQLAlchemy", "Database toolkit & Python ORM/connector"),
                 ("AMFI Standards", "6-digit scheme code relational key design"),
@@ -1452,7 +1452,7 @@ def build_presentation() -> Path:
             [
                 ("Matplotlib", "Publication-grade static bar/line charts"),
                 ("Seaborn", "Statistical plots, KDE & scatter themes"),
-                ("Plotly", "Interactive charts (ready for Phase 2 BI)"),
+                ("Plotly", "Interactive charts in Streamlit dashboard"),
                 ("Jupyter", "Interactive notebooks & exploratory runs"),
             ],
         ),
@@ -1503,29 +1503,29 @@ def build_presentation() -> Path:
     )
 
     # =========================================================================
-    # SLIDE 22 — Day 1 Deliverables
+    # =========================================================================
+    # SLIDE 22 — Capstone Deliverables
     # =========================================================================
     s22 = prs.slides.add_slide(blank)
     add_chrome(
         s22,
         22,
         "12  •  Milestone Checklist",
-        "Day 1 Deliverables",
-        "Completed project setup, dataset ingestion, live API extraction, exploration, and validation outputs",
+        "Capstone Deliverables & Validation",
+        "End-to-end analytics workflow, database, risk modelling, interactive dashboard, and reporting",
     )
 
-    # Left: Deliverables table
-    d_headers = ["Deliverable / Script", "Purpose & Key Output", "Status"]
+    d_headers = ["Deliverable", "Purpose & Key Output", "Status"]
     d_rows = [
-        ["Project & GitHub Setup", "Folder hierarchy, .venv, Git init & GitHub remote", "PASS"],
-        ["data_ingestion.py", "Loaded & inspected 10 raw CSV datasets (87,533 rows)", "PASS"],
-        ["live_nav_fetch.py", "Fetched 20,619 live NAV rows → data/raw/live_nav_data.csv", "PASS"],
-        ["explore_fund_master.py", "Profiled 10 AMCs, 2 categories, 12 subcategories, 5 risks", "PASS"],
-        ["validate.py", "40/40 AMFI match → reports/data_quality_summary.csv", "PASS"],
-        ["requirements.txt", "9 dependencies documented; pip check passed (0 issues)", "PASS"],
-        ["sql/01_create_tables.sql", "10 PostgreSQL tables with PK/FK & CHECK constraints", "PASS"],
-        ["EDA & Visualization Suite", "eda.py + 8 visualize_*.py → 16 PNG charts & CSV stats", "PASS"],
-        ["README.md", "Comprehensive docs, findings & Day 1 execution log", "PASS"],
+        ["ETL & Data Validation", "10 datasets ingested; AMFI codes validated", "PASS"],
+        ["Data Cleaning & SQLite", "6 tables; 80,245 records; foreign keys validated", "PASS"],
+        ["Exploratory Data Analysis", "EDA notebook, statistical summaries and visualizations", "PASS"],
+        ["Fund Performance Analytics", "40-fund scorecard, risk metrics and benchmark analysis", "PASS"],
+        ["Advanced Analytics", "Investor cohorts, SIP continuity, HHI, VaR and CVaR", "PASS"],
+        ["Interactive Dashboard", "Four-page Streamlit and Plotly analytics dashboard", "PASS"],
+        ["Dashboard Report", "Four dashboard exports and four-page PDF report", "PASS"],
+        ["Presentation & Documentation", "Project README, data dictionary and capstone slides", "PASS"],
+        ["Quality Checks", "10/10 SQL queries passed; dependency check completed", "PASS"],
     ]
     add_styled_table(
         s22,
@@ -1543,34 +1543,29 @@ def build_presentation() -> Path:
         row_height=0.45,
     )
 
-    # Right: Execution commands + Commit snapshot
     add_rect(s22, 8.90, 1.52, 3.88, 2.52, fill=CODE_BG, line=RGBColor(0x21, 0x35, 0x50), line_pt=0.9, rounded=True, radius=0.04)
     add_rect(s22, 8.90, 1.52, 3.88, 0.38, fill=TEAL)
-    add_text(s22, "DAY 1 EXECUTION COMMANDS", 9.08, 1.60, 3.55, 0.22, size=9.0, bold=True, color=WHITE)
+    add_text(s22, "DASHBOARD QUICK START", 9.08, 1.60, 3.55, 0.22, size=9.0, bold=True, color=WHITE)
     cmds = (
-        "# Activate virtual environment\n"
-        "source .venv/bin/activate\n\n"
-        "# Run Day 1 ETL pipeline\n"
-        "python data_ingestion.py\n"
-        "python live_nav_fetch.py\n"
-        "python explore_fund_master.py\n"
-        "python validate.py\n\n"
-        "# Verify dependency health\n"
-        "pip check"
+        "# Activate virtual environment\\n"
+        "source .venv/bin/activate\\n\\n"
+        "# Install project dependencies\\n"
+        "pip install -r requirements.txt\\n\\n"
+        "# Launch interactive dashboard\\n"
+        "streamlit run dashboard/app.py"
     )
     add_text(s22, cmds, 9.10, 2.02, 3.50, 1.88, size=8.6, color=CODE_FG, font_name=MONO, line_spacing=1.28)
 
-    # Commit & Readiness card
     add_rect(s22, 8.90, 4.24, 3.88, 1.96, fill=WHITE, line=BORDER, line_pt=0.8, rounded=True, radius=0.04)
     add_rect(s22, 8.90, 4.24, 3.88, 0.38, fill=NAVY)
-    add_text(s22, "VERIFICATION SNAPSHOT", 9.08, 4.32, 3.55, 0.22, size=9.0, bold=True, color=WHITE)
+    add_text(s22, "CAPSTONE VERIFICATION", 9.08, 4.32, 3.55, 0.22, size=9.0, bold=True, color=WHITE)
     add_bullets(
         s22,
         [
-            ("Latest Commit:", "beb9c4f (main)\n\"Day 1: Data ingestion complete\""),
-            ("Live NAV Output:", "6/6 schemes • 20,619 rows"),
-            ("AMFI Integrity:", "40/40 matched • 0 missing"),
-            ("Dependencies:", "pip check → 0 conflicts"),
+            ("GitHub:", "2385950 (main)"),
+            ("SQLite Database:", "6 tables • 80,245 records"),
+            ("SQL Validation:", "10/10 queries passed"),
+            ("Dashboard:", "4 interactive pages • PDF export"),
         ],
         9.08,
         4.76,
@@ -1582,11 +1577,10 @@ def build_presentation() -> Path:
         line_spacing=1.18,
     )
 
-    # Bottom banner
     add_rect(s22, 0.55, 6.36, 12.23, 0.50, fill=PASS_BG, line=PASS_FG, line_pt=0.8, rounded=True, radius=0.10)
     add_text(
         s22,
-        "✓  DAY 1 STATUS: COMPLETE — All ingestion, live API extraction, schema design, AMFI validation, and visualization deliverables verified and pushed to GitHub.",
+        "✓  CAPSTONE BUILD: COMPLETE — Core analytics, database validation, advanced risk analysis, dashboard, documentation, and presentation deliverables prepared.",
         0.75,
         6.42,
         11.83,
@@ -1598,7 +1592,6 @@ def build_presentation() -> Path:
         valign=MSO_ANCHOR.MIDDLE,
     )
 
-    # =========================================================================
     # SLIDE 23 — GitHub Repository & Conclusion (Dark Navy Hero Bookend)
     # =========================================================================
     s23 = prs.slides.add_slide(blank)
@@ -1619,7 +1612,7 @@ def build_presentation() -> Path:
     add_rect(s23, 0.98, 2.54, 5.22, 0.48, fill=CODE_BG, line=TEAL, line_pt=0.75, rounded=True, radius=0.10)
     add_text(s23, "https://github.com/anupkumar1911/Mutual_Fund_Analytics", 1.12, 2.63, 4.94, 0.30, size=9.8, bold=True, color=WHITE, font_name=MONO, valign=MSO_ANCHOR.MIDDLE)
 
-    add_text(s23, "Branch: main   •   Latest Commit: beb9c4f (Day 1: Data ingestion complete)", 0.98, 3.12, 5.22, 0.24, size=8.8, color=TEXT_SOFT)
+    add_text(s23, "Branch: main   •   Latest Commit: 2385950 (Complete four-page mutual fund analytics dashboard)", 0.98, 3.12, 5.22, 0.24, size=8.8, color=TEXT_SOFT)
 
     add_text(s23, "Reproduce Locally", 0.98, 3.52, 5.2, 0.24, size=9.5, bold=True, color=GOLD)
     add_rect(s23, 0.98, 3.80, 5.22, 2.04, fill=CODE_BG, rounded=True, radius=0.06)
@@ -1628,8 +1621,7 @@ def build_presentation() -> Path:
         "cd Mutual_Fund_Analytics\n"
         "python3 -m venv .venv && source .venv/bin/activate\n"
         "pip install -r requirements.txt\n"
-        "psql -d mutual_fund_analytics -f sql/01_create_tables.sql\n"
-        "python validate.py"
+        "streamlit run dashboard/app.py"
     )
     add_text(s23, setup_cmd, 1.14, 4.00, 4.92, 1.66, size=7.8, color=CODE_FG, font_name=MONO, line_spacing=1.42)
 
@@ -1652,11 +1644,11 @@ def build_presentation() -> Path:
     add_bullets(
         s23,
         [
-            ("Verified Data Foundation:", "87,533 records across 10 PostgreSQL tables with 40/40 AMFI code matches, 0 duplicates, and 99.998% completeness."),
-            ("Return vs. Risk Clarity:", "Small Cap led 3-year returns (21.69% avg) while Liquid funds topped Sharpe ratios (5.14–7.68) on ultra-low volatility."),
-            ("Cost Advantage:", "Direct plans averaged lower expense ratios (0.780%) than Regular plans (1.351%) across the 40-scheme sample."),
-            ("Retail SIP Momentum:", "SIPs drove 60.15% of transactions; monthly inflows climbed +169% to ₹31,002 Cr; top 3 AMCs held 51.86% of AUM."),
-            ("Young Investor Base:", "Investors aged 26–35 generated 41.07% of all transactions—led by disciplined, long-horizon recurring allocations."),
+            ("Validated Data Foundation:", "10 datasets analysed; 40 fund schemes tracked; 46,000 historical NAV records processed."),
+            ("Database Integrity:", "SQLite star schema contains 6 tables and 80,245 records; all 10 SQL validation queries passed."),
+            ("Performance Analysis:", "40-fund scorecard combines returns, risk metrics, expenses and benchmark comparisons."),
+            ("Investor Behaviour:", "SIP transactions account for 60.15% of the investor transaction dataset."),
+            ("Advanced Risk Analysis:", "VaR, CVaR, sector concentration, investor cohorts and SIP continuity analysed."),
         ],
         7.00,
         2.26,
@@ -1673,10 +1665,10 @@ def build_presentation() -> Path:
     add_rect(s23, 6.76, 5.10, 5.84, 1.48, fill=NAVY_MID, line=TEAL, line_pt=0.9, rounded=True, radius=0.04)
     add_text(s23, "NEXT STEPS (PHASE 2 ROADMAP)", 7.00, 5.24, 5.36, 0.24, size=9.2, bold=True, color=TEAL)
     next_steps = [
-        ("01", "Interactive BI\nDashboard"),
-        ("02", "Verify AMFI\nCode 119092"),
-        ("03", "Portfolio Sector\n& Alpha Analysis"),
-        ("04", "Automated Daily\nNAV Pipeline"),
+        ("01", "Automated Daily\\nNAV Monitoring"),
+        ("02", "Review Source\\nData Anomalies"),
+        ("03", "Benchmark Model\\nRefinement"),
+        ("04", "Production\\nDeployment"),
     ]
     for i, (n, lbl) in enumerate(next_steps):
         nx = 7.00 + i * 1.36

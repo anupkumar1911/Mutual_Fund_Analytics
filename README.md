@@ -2,40 +2,47 @@
 
 ## Project Overview
 
-Mutual Fund Analytics is a data analytics project focused on exploring mutual fund performance, NAV trends, fund-house assets under management, investor transactions, portfolio holdings, and industry-level trends.
+Mutual Fund Analytics is an end-to-end data analytics project developed as part of the Bluestock Fintech internship.
 
-The project uses Python, PostgreSQL, SQL, and data visualization to clean, validate, analyze, and present financial datasets.
+The project analyses mutual fund NAV history, scheme performance, fund-house assets under management (AUM), investor transactions, portfolio holdings, benchmark indices, SIP inflows and industry-level trends.
+
+It uses Python, SQL, SQLite, statistical analysis and interactive visualisation to transform raw financial datasets into meaningful analytical insights.
 
 ## Project Objectives
 
-- Clean and prepare raw mutual fund datasets.
-- Design and create relational tables in PostgreSQL.
-- Validate primary keys, duplicate records, NULL values, and data quality.
-- Analyze historical NAV and scheme performance.
-- Compare fund categories and Direct versus Regular plans.
-- Examine AUM distribution across fund houses.
-- Analyze investor transaction patterns.
-- Study portfolio holdings, SIP inflows, benchmark indices, and industry folio trends.
-- Generate statistical reports and visualizations.
+- Extract, clean and validate mutual fund datasets.
+- Design relational and dimensional database structures.
+- Analyse historical NAV and mutual fund performance.
+- Calculate CAGR, Sharpe ratio, Sortino ratio, alpha, beta and maximum drawdown.
+- Examine fund categories and Direct versus Regular plans.
+- Analyse AUM distribution across fund houses.
+- Study investor transaction behaviour and SIP patterns.
+- Evaluate portfolio concentration and downside risk.
+- Develop an interactive mutual fund analytics dashboard.
+- Present findings through reports, notebooks and visualisations.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Data processing and analysis |
+| Python | Data processing and analytics |
 | Pandas | Data manipulation |
-| NumPy | Numerical operations |
-| PostgreSQL | Relational database |
-| SQL | Data querying and analysis |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| Plotly | Interactive visualization |
-| SciPy | Statistical analysis |
-| Jupyter | Exploratory analysis |
+| NumPy | Numerical calculations |
+| Matplotlib | Static visualisation |
+| Seaborn | Statistical visualisation |
+| Plotly | Interactive charts |
+| Streamlit | Interactive dashboard |
+| SQLite | Analytical database |
+| SQL | Data querying |
+| SQLAlchemy | Database operations |
+| SciPy | Statistical calculations |
+| Requests | API data extraction |
+| Jupyter Notebook | Exploratory and advanced analysis |
+| Git and GitHub | Version control |
 
 ## Dataset Overview
 
-The project contains 10 datasets:
+The project includes 10 primary datasets:
 
 1. Fund Master
 2. NAV History
@@ -48,220 +55,227 @@ The project contains 10 datasets:
 9. Benchmark Indices
 10. Industry Folio Count
 
-### Database summary
+Additional historical NAV data was retrieved through the MFAPI API for six mutual fund schemes.
 
-- Total records: 87,533
-- Total tables: 10
-- Mutual fund schemes: 40
-- Fund houses represented in AUM dataset: 10
+### Database and Dataset Summary
 
-The datasets cover different reporting periods. Results should be interpreted within the scope of the available datasets and should not be treated as a complete representation of the Indian mutual fund industry.
+| Metric | Value |
+|---|---:|
+| Mutual fund schemes | 40 |
+| Fund houses represented | 10 |
+| Investor transaction records | 32,778 |
+| Historical NAV records | 46,000 |
+| Portfolio holding records | 322 |
+| Benchmark index records | 8,050 |
+| AUM records | 90 |
+| Category inflow records | 144 |
+| Monthly SIP records | 48 |
+| Industry folio records | 21 |
+
+The datasets cover different reporting periods and are not a complete representation of the Indian mutual fund industry. All findings should be interpreted within the scope of the available data.
 
 ## Database Design
 
-The PostgreSQL database contains 10 relational tables.
+Two database implementations were developed during the project.
 
-Primary keys were identified and validated. Foreign-key relationships were established for fund-related records.
+### 1. PostgreSQL relational database
 
-Validation included:
-- Duplicate primary-key combinations
-- NULL values in key columns
-- Referential integrity
-- Table record counts
+The initial database design contained 10 relational tables and 87,533 records.
 
+It supported structured data storage, relational analysis and SQL-based querying.
 
+### 2. SQLite analytical database
 
----
+A subsequent analytical database was developed using a dimensional star-schema design.
 
-## Internship - Day 1: Project Setup and Data Ingestion (ETL)
-
-### 1. Project Setup
-- Created the Mutual Fund Analytics project structure.
-- Initialized Git and connected the project to GitHub.
-- Created a Python virtual environment.
-- Installed the required Python dependencies.
-
-### 2. Dataset Ingestion and Inspection
-- Loaded 10 provided CSV datasets using Pandas.
-- Inspected dataset dimensions, column names, data types and sample records.
-- Checked missing values, duplicate records and statistical summaries.
-
-### 3. Live NAV Data Extraction
-Used the MFAPI API to retrieve historical NAV records for six mutual fund schemes:
-
-| Scheme | AMFI Code |
+| Table | Records |
 |---|---:|
-| HDFC Top 100 Direct | 125497 |
-| SBI Bluechip | 119551 |
-| ICICI Bluechip | 120503 |
-| Nippon Large Cap | 118632 |
-| Axis Bluechip | 119092 |
-| Kotak Bluechip | 120841 |
+| dim_fund | 40 |
+| dim_date | 1,297 |
+| fact_nav | 46,000 |
+| fact_aum | 90 |
+| fact_transactions | 32,778 |
+| fact_performance | 40 |
+| **Total** | **80,245** |
 
-- Total NAV records retrieved: 20,619
-- Schemes successfully fetched: 6
-- Output: `data/raw/live_nav_data.csv`
+Database validation included primary-key checks, foreign-key integrity and record-count verification.
 
-### 4. Fund Master Exploration
-- Fund houses: 10
-- Main categories: 2
-- Subcategories: 12
-- Risk grades: 5
+The SQLite database is available locally as `bluestock_mf.db`. Database files are excluded from Git tracking.
 
-AMFI codes are numeric identifiers used to identify mutual fund schemes and plans. Different plans can have different scheme codes.
+### SQL Query Validation
 
-### 5. Data Quality and AMFI Validation
+Ten analytical SQL queries were executed and validated successfully.
 
-Compared unique AMFI codes in `fund_master` with those in `nav_history`.
+The queries cover:
 
-| Validation | Result |
-|---|---:|
-| Fund master records | 40 |
-| Unique fund master codes | 40 |
-| NAV history records | 46,000 |
-| Unique NAV history codes | 40 |
-| Matched codes | 40 |
-| Missing codes | 0 |
-| Null codes in fund master | 0 |
-| Null codes in NAV history | 0 |
+- Latest NAV by scheme.
+- Average NAV by scheme.
+- Transaction-type distribution.
+- Monthly SIP inflows.
+- Fund-wise transaction amounts.
+- KYC status analysis.
+- Scheme performance and benchmark comparison.
+- Category-wise expense ratios.
+- Fund-house AUM trends.
+- State-wise investor transaction analysis.
 
-**Result:** All 40 unique AMFI codes in the fund master dataset were found in NAV history.
+**Validation result: 10 out of 10 queries passed.**
 
-Detailed validation output: `reports/data_quality_summary.csv`
+## Project Analysis
 
-### 6. Day 1 Python Files
+### 1. Exploratory Data Analysis
 
-| File | Purpose |
-|---|---|
-| `data_ingestion.py` | CSV dataset loading and inspection |
-| `live_nav_fetch.py` | NAV extraction using MFAPI |
-| `explore_fund_master.py` | Fund master exploration |
-| `validate.py` | Processed dataset and AMFI validation |
-| `requirements.txt` | Python dependencies |
+The EDA phase examined:
 
-### 7. Execution Commands
+- Fund performance and category-wise returns.
+- Historical NAV movements.
+- AUM distribution by fund house.
+- Investor transaction behaviour.
+- SIP and category inflows.
+- Investor age and geographic distribution.
+- Portfolio holdings and sector exposure.
+- Benchmark index movements.
+
+Notebook: `notebooks/EDA_Analysis.ipynb`
+
+### 2. Fund Performance Analytics
+
+The performance analysis evaluates 40 mutual fund schemes using:
+
+- Three-year CAGR.
+- Sharpe ratio.
+- Sortino ratio.
+- Alpha and beta.
+- Maximum drawdown.
+- Composite fund scoring and ranking.
+- Benchmark comparison.
+
+Main deliverables:
+
+- `Performance_Analytics.ipynb`
+- `fund_scorecard.csv`
+- `alpha_beta.csv`
+- `benchmark_comparison.png`
+
+### 3. Advanced Analytics
+
+The advanced analytics phase includes:
+
+- Historical Value at Risk (VaR).
+- Conditional Value at Risk (CVaR).
+- Investor cohort analysis.
+- SIP continuity analysis.
+- Portfolio sector concentration using the Herfindahl-Hirschman Index (HHI).
+- Rolling risk-adjusted performance analysis.
+
+Notebook: `notebooks/Advanced_Analytics.ipynb`
+
+Outputs are available in `reports/advanced_analytics/`.
+
+### 4. Fund Recommendation Analysis
+
+A risk-based fund recommendation script was developed to rank schemes using risk category, Sharpe ratio and expense ratio.
+
+Script: `recommender.py`
+
+The recommendations are analytical outputs based on historical dataset values and are not investment advice.
+
+## Interactive Dashboard
+
+An interactive four-page dashboard was developed using Streamlit and Plotly.
+
+### Dashboard Pages
+
+**1. Industry Overview**
+- AUM overview.
+- Monthly SIP inflows.
+- Industry folio trends.
+- Fund-house AUM comparison.
+
+**2. Fund Performance**
+- Fund scorecard.
+- Risk-return analysis.
+- NAV and benchmark comparison.
+- Fund-house, category and plan filters.
+
+**3. Investor Analytics**
+- Transaction distribution.
+- Investor age-group analysis.
+- Geographic transaction trends.
+- Investor analytics KPIs.
+
+**4. SIP and Market Trends**
+- SIP inflow trends.
+- NIFTY 50 comparison.
+- Category inflow heatmap.
+- Category-wise net inflows.
+
+Dashboard source: `dashboard/app.py`
+
+Exported dashboard reports:
+
+- `reports/dashboard_exports/mutual_fund_dashboard_report.pdf`
+- Four individual dashboard PNG exports.
+
+### Run the Dashboard
+
+From the project root, activate the virtual environment and run:
 
 ```bash
-python data_ingestion.py
-python live_nav_fetch.py
-python explore_fund_master.py
-python validate.py
+streamlit run dashboard/app.py
 ```
 
-### 8. Dependencies
+The application will normally open at:
 
-All nine required dependencies are listed in `requirements.txt`.
+`http://localhost:8501`
 
-Dependency verification: `pip check` returned no broken requirements.
+The dashboard loads its input datasets from `data/processed/` and the fund scorecard from the project root.
 
-## Analysis Performed
+## Data Validation and Quality Assurance
 
- 1. Fund Performance Analysis
+Data quality checks were performed using Python and Pandas.
 
-- Category-wise scheme returns
-- Direct versus Regular plan comparison
-- Expense ratio comparison
-- Sharpe ratio analysis
-- Top-performing schemes
+Validation included:
 
- 2. NAV Analysis
+- Missing-value detection.
+- Duplicate-record checks.
+- Data-type and date validation.
+- Primary-key and unique identifier checks.
+- AMFI scheme-code consistency.
+- Numerical and financial-value checks.
+- Referential integrity.
+- Aggregate and conversion checks.
+- Detection of unusual values and potential anomalies.
 
-- Historical NAV trends
-- Period returns
-- Annualized returns (CAGR)
-- Scheme-level comparisons
+### Key Validation Findings
 
- 3. AUM Analysis
-
-- Fund-house-wise AUM distribution
-- Market-share comparison within the dataset
-- Fund-house ranking
-
- 4. Investor Transaction Analysis
-
-- SIP, lump-sum, and redemption distribution
-- Monthly transaction trends
-- Age-group and gender distribution
-- State-wise and city-tier analysis
-- Payment-mode and KYC distribution
-
- 5. Portfolio Holdings Analysis
-
-- Frequently held stocks
-- Stock allocation and portfolio weights
-- Sector-level exposure
-- Portfolio concentration
-
- 6. Other Analyses
-
-- Monthly SIP inflows
-- Category-wise inflows
-- Benchmark index trends
-- Industry folio growth
-- Data quality and validation reports
-
-### Transaction Amount Distribution
-
-![Transaction Amount Distribution](reports/transaction_amount_distribution.png)
-
-
-
-### Monthly SIP Inflows Trend
-
-![Monthly SIP Inflows Trend](reports/monthly_sip_inflows.png)
-
-
-
-### Investor Age Distribution
-
-![Investor Age Distribution](reports/investor_age_distribution.png)
-
-
-
-### Top 10 Mutual Fund Schemes by 3-Year Returns
-
-![Top 10 Schemes by 3-Year Returns](reports/top_10_schemes_3yr_returns.png)
-
-
-### Top 10 Mutual Fund Houses by AUM
-
-![Fund House AUM Comparison](reports/fund_house_aum_comparison.png)
-
-
-
-### Top 10 Mutual Fund Schemes by Sharpe Ratio
-
-![Top 10 Schemes by Sharpe Ratio](reports/top_10_schemes_sharpe_ratio.png)
-
-
-
-### Mutual Fund Risk vs Return Analysis
-
-![Risk vs Return Analysis](reports/risk_vs_return_analysis.png)
-
-
-### Category-wise Average 3-Year Mutual Fund Returns
-
-![Category-wise Performance](reports/category_wise_performance.png)
-
-
-
-### Investor Transaction Type Distribution
-
-![Investor Transaction Type Distribution](reports/transaction_type_distribution.png)
-
-
+- All 40 fund master AMFI codes matched the NAV history dataset.
+- No unmatched AMFI codes were found in the main NAV, performance and transaction datasets.
+- Portfolio holdings contained 34 matched scheme codes.
+- Twelve missing monthly SIP YoY growth values in 2022 were expected because prior-year comparison values were unavailable.
+- A zero NAV anomaly was identified in the live NAV dataset and retained for source verification.
+- Original raw datasets were preserved.
 
 ## Key Findings
 
-- Small Cap schemes recorded the highest average three-year return among the categories analyzed.
-- Direct plans had lower average expense ratios than their matched Regular plans.
+- Small Cap schemes recorded the highest average three-year return among the categories analysed.
+- Direct plans had lower average expense ratios than Regular plans.
 - SBI Mutual Fund had the largest AUM among the fund houses represented in the dataset.
 - SIP transactions represented approximately 60.15% of recorded investor transactions.
-- Investors aged 26–35 represented the largest age group by transaction count.
-- The top three fund houses accounted for approximately 51.86% of the AUM represented in the dataset.
+- Investors aged 26–35 formed the largest age group by transaction count.
+- The top three fund houses represented approximately 51.86% of the AUM in the analysed dataset.
 
-These findings are descriptive results from the available datasets, not investment recommendations.
+### Performance Scorecard
+
+The highest composite score in the 40-scheme scorecard was recorded by:
+
+**Mirae Asset Large Cap Fund - Regular - Growth**
+
+- Composite score: 86.25
+- Three-year CAGR: approximately 33.99%
+- Calculated Sharpe ratio: approximately 1.46
+
+These results describe historical dataset performance and should not be interpreted as predictions of future returns.
 
 ## Project Structure
 
@@ -270,114 +284,93 @@ Mutual_Fund_Analytics/
 ├── data/
 │   ├── raw/
 │   └── processed/
+├── dashboard/
+│   └── app.py
+├── notebooks/
+│   ├── EDA_Analysis.ipynb
+│   └── Advanced_Analytics.ipynb
 ├── reports/
-│   └── charts/
+│   ├── advanced_analytics/
+│   ├── dashboard_exports/
+│   └── statistical reports and charts
 ├── sql/
-│   └── 01_create_tables.sql
-├── data_cleaning.py
+│   ├── 01_create_tables.sql
+│   ├── schema.sql
+│   └── queries.sql
+├── Performance_Analytics.ipynb
+├── alpha_beta.csv
+├── fund_scorecard.csv
+├── load_database.py
+├── validate_queries.py
+├── recommender.py
 ├── data_ingestion.py
+├── data_cleaning.py
 ├── eda.py
-├── inspect_database_schema.py
-├── validate.py
-├── validate.data.py
-├── verify_primary_keys.py
+├── live_nav_fetch.py
 ├── requirements.txt
 └── README.md
 ```
 
-## Data Validation and Quality Checks
-
-### Objective
-
-Validated all 11 CSV datasets to check data accuracy, consistency, completeness, and reliability before further analysis.
-
-### Validation Methods
-
-- Checked dataset dimensions, columns, and data types.
-- Identified missing and duplicate records.
-- Validated date formats and date ranges.
-- Checked negative and zero numerical values.
-- Verified unique identifiers and duplicate combinations.
-- Checked AMFI code consistency across datasets.
-- Validated financial calculations and aggregate totals.
-- Identified unusual values and potential data anomalies.
-
-### Dataset Validation Summary
-
-| Dataset | Records | Status |
-|---|---:|---|
-| Fund Master | 40 | Passed |
-| NAV History | 46,000 | Passed |
-| AUM by Fund House | 90 | Passed |
-| Monthly SIP Inflows | 48 | Passed with expected missing values |
-| Category Inflows | 144 | Passed |
-| Industry Folio Count | 21 | Passed |
-| Scheme Performance | 40 | Passed; outliers flagged |
-| Investor Transactions | 32,778 | Passed |
-| Portfolio Holdings | 322 | Passed |
-| Benchmark Indices | 8,050 | Passed |
-| Live NAV Data | 20,619 | One anomaly flagged |
-
-### Key Validation Findings
-
-1. **Fund Master and NAV History**
-   - No missing values or duplicate records.
-   - All 40 unique AMFI codes matched between the fund master and NAV history.
-   - NAV values were positive and scheme-date combinations were unique.
-
-2. **Live NAV Data**
-   - Six unique schemes were identified.
-   - One zero NAV anomaly was found for ICICI Bluechip (scheme code: 120503), dated 07-04-2013.
-   - The original record was retained and flagged for source verification.
-
-3. **Monthly SIP Inflows**
-   - Twelve missing YoY growth values for 2022 were expected because previous-year comparison data was unavailable.
-
-4. **AUM by Fund House**
-   - No missing or duplicate records.
-   - AUM conversion values were cross-checked with zero mismatches.
-
-5. **Portfolio Holdings and Industry Folio Count**
-   - Portfolio weights were approximately 100% per fund, with minor rounding differences.
-   - Folio category totals differed from overall totals by at most 0.01 crore due to rounding.
-
-6. **Scheme Performance**
-   - No missing or duplicate records.
-   - Negative maximum drawdown values were expected.
-   - Unusually high Sharpe and Sortino ratios in some liquid funds were flagged for further verification.
-
-### Overall Conclusion
-
-All 11 datasets were inspected using Python and Pandas. The validation checks confirmed that the datasets were generally consistent and suitable for further analysis.
-
-Expected missing values, rounding differences, unusual performance metrics, and the zero NAV anomaly were documented. Original raw datasets were preserved without modifying source records.
-
-
-
 ## Setup Instructions
 
- 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/anupkumar1911/Mutual_Fund_Analytics.git
 cd Mutual_Fund_Analytics
 ```
 
- 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
- 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
- 4. Configure PostgreSQL
 
-- Install and start PostgreSQL.
-- Create a database named `mutual_fund_analytics`.
-- Execute `sql/01_create_tables.sql` to create the database tables.
-- Configure your database connection settings before running the ingestion scripts.
+### 4. Run the Dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+
+### 5. Execute the SQL Validation
+
+If the local SQLite database has been created:
+
+```bash
+python validate_queries.py
+```
+
+## Main Deliverables
+
+| Deliverable | File |
+|---|---|
+| Data ingestion | `data_ingestion.py` |
+| Data cleaning | `data_cleaning.py` |
+| EDA notebook | `notebooks/EDA_Analysis.ipynb` |
+| SQLite database loader | `load_database.py` |
+| SQL schema | `sql/schema.sql` |
+| SQL analytical queries | `sql/queries.sql` |
+| Performance analytics | `Performance_Analytics.ipynb` |
+| Fund scorecard | `fund_scorecard.csv` |
+| Advanced analytics | `notebooks/Advanced_Analytics.ipynb` |
+| Fund recommendation | `recommender.py` |
+| Interactive dashboard | `dashboard/app.py` |
+| Dashboard PDF | `reports/dashboard_exports/mutual_fund_dashboard_report.pdf` |
+| Presentation | `Mutual_Fund_Analytics_Presentation.pptx` |
+
+## Conclusion
+
+The Mutual Fund Analytics project demonstrates an end-to-end analytical workflow, from data ingestion and validation to database design, statistical analysis, advanced risk evaluation and interactive dashboard development.
+
+It combines structured financial datasets, Python-based analytics, SQL querying and visual reporting to provide insights into mutual fund performance, investor behaviour, portfolio characteristics and market trends.
+
+**Repository:** https://github.com/anupkumar1911/Mutual_Fund_Analytics
+
+**Note:** This project is developed for educational and analytical purposes. Historical performance and statistical metrics do not guarantee future investment returns.
